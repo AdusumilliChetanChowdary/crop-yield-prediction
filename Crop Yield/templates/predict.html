@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Prediction</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>  
+    <style>
+      
+    
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .header {
+            overflow: hidden;
+            background-color: #4CAF50;
+            padding: 15px 10px;  
+            font-size: 22px; 
+            text-align: center;  
+        }
+    
+        .header a {
+            float: left;
+            color: white;
+            padding: 12px 16px; 
+            text-decoration: none;
+            font-size: 22px; 
+            transition: background-color 0.3s ease;
+        }
+    
+        .header a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+    
+        .header a:active {
+            background-color: #3e8e41;
+        }
+    
+        .header a.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+    
+        .header a:last-child {
+            float: right;
+        }
+       
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            transition: background-color 0.3s ease;
+        }
+        
+       
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+            margin: 20px 0;
+        }
+        
+      
+        .content-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+       
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-container label {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-container input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .form-container input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .form-container input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        
+       
+        .result,.result1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        
+        .result .result1 .lefttop {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .result .result1 .lefttop div {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        
+        .result .result1 .lefttop div h3 {
+            margin: 0;
+            font-size: 16px;
+            color: #333;
+        }
+        
+        
+        #piechart,#pieChart1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 300px;
+            height: 300px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        #pieChart,#pieChart1 {
+            max-width: 100%;
+            height: auto;
+        }
+        
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+       
+        .content {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .email-display {
+            color: white;            
+            font-size: 18px;         
+            font-weight: bold;       
+            margin-right: 15px;      
+            background-color: #3e8e41; 
+            padding: 8px 12px;       
+            border-radius: 5px;      
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
+            transition: background-color 0.3s ease, color 0.3s ease; 
+        }
+        
+        .email-display:hover {
+            background-color: #2d7031; 
+            color: #e0f7e9;            
+            cursor: pointer;           
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="/home" class="active">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/history">History</a>
+        <a href="/user_settings">User Settings</a>
+        <a href="/logout" style="float: right;" >Logout</a>
+        <span class="email-display" style="float: right;">{{ email }}</span>
+        
+    </div>
+
+    <h1>Enter Data for CROP and Fertilizer</h1>
+
+    <div class="content-container">
+        <div class="form-container">
+            <form action="/predict" method="POST">
+                <label for="temperature">Temperature (°C):</label>
+                <input type="text" id="temperature" name="temperature" required>
+
+                <label for="humidity">Humidity (%):</label>
+                <input type="text" id="humidity" name="humidity" required>
+
+                <label for="ph">pH:</label>
+                <input type="text" id="ph" name="ph" required>
+
+                <label for="rainfall">Rainfall (mm):</label>
+                <input type="text" id="rainfall" name="rainfall" required>
+
+                <input type="submit" value="Predict">
+            </form>
+        </div>
+        <h1 class="prde1">Crop Prediction</h1>
+        <div class="result">
+            <h2>Crops</h2>
+            <div class="lefttop">
+
+            {% if rf_prediction %}
+                <div>
+                    <h3>Random Forest Prediction: {{ rf_prediction }}</h3>
+                </div>
+            {% endif %}
+
+            {% if svm_prediction %}
+                <div>
+                    <h3>SVM Prediction: {{ svm_prediction }}</h3>
+                </div>
+            {% endif %}
+
+            {% if lr_prediction %}
+                <div>
+                    <h3>Logistic Regression Prediction: {{ lr_prediction }}</h3>
+                </div>
+            {% endif %}
+
+            {% if knn_prediction %}
+                <div>
+                    <h3>KNN Prediction: {{ knn_prediction }}</h3>
+                </div>
+            {% endif %}
+        </div><div>
+            <canvas id="pieChart"></canvas></div>
+        </div>
+        <h1 class="prde">Fertilizer Prediction</h1>
+    <div class="result1">
+        <h2>Fertilizers</h2>
+        <div class="lefttop">
+    
+            {% if rf_prediction %}
+                <div>
+                    <h3 id="rf-fert">Random Forest Prediction: {{ rf_prediction1 }}</h3>
+                </div>
+            {% endif %}
+    
+            {% if svm_prediction %}
+                <div>
+                    <h3 id="svm-fert">SVM Prediction: {{ svm_prediction1 }}</h3>
+                </div>
+            {% endif %}
+    
+            {% if lr_prediction %}
+                <div>
+                    <h3 id="lr-fert">Logistic Regression Prediction: {{ lr_prediction1 }}</h3>
+                </div>
+            {% endif %}
+    
+            {% if knn_prediction %}
+                <div>
+                    <h3 id="knn-fert">KNN Prediction: {{ knn_prediction1 }}</h3>
+                </div>
+            {% endif %}
+    
+        </div>
+        <div>
+            <canvas id="pieChart1"></canvas>
+        </div>
+    </div>
+</div>
+    
+
+    <script>
+        
+        const modelOutputs = {
+            "Random Forest": "{{ rf_prediction if rf_prediction else '' }}",
+            "SVM": "{{ svm_prediction if svm_prediction else '' }}",
+            "Logistic Regression": "{{ lr_prediction if lr_prediction else '' }}",
+            "KNN": "{{ knn_prediction if knn_prediction else '' }}"
+        };
+    
+   
+        const crops = Object.values(modelOutputs).filter(output => output);
+    
+        if (crops.length === 0) {
+            
+            document.querySelector('.result').style.display = 'none';
+            document.querySelector('.prde').style.display = 'none';
+        } else {
+            
+            const uniqueCrops = [...new Set(crops)];
+            const colorPalette = ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#9966FF', '#E7E9ED', '#8B0000']; // Add more colors as needed
+            const cropColors = {};
+    
+            
+            uniqueCrops.forEach((crop, index) => {
+                cropColors[crop] = colorPalette[index % colorPalette.length];
+            });
+    
+            
+            const cropCounts = crops.reduce((acc, crop) => {
+                acc[crop] = (acc[crop] || 0) + 1;
+                return acc;
+            }, {});
+    
+           
+            const chartLabels = Object.keys(cropCounts); // Unique crops
+            const chartData = Object.values(cropCounts); // Occurrences
+            const chartColors = chartLabels.map(crop => cropColors[crop]);
+    
+            const ctx = document.getElementById('pieChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: chartLabels, // Crop names
+                    datasets: [{
+                        data: chartData, // Count of occurrences
+                        backgroundColor: chartColors,
+                        hoverBackgroundColor: chartColors.map(color => color + "B3") // Transparent on hover
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(tooltipItem) {
+                                    const crop = tooltipItem.label;
+                                    const count = cropCounts[crop];
+                                    return `${crop}: ${count} ${count > 1 ? 'models' : 'model'}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+    
+ 
+            const duplicateContainer = document.createElement('div');
+            duplicateContainer.style.display = 'flex';
+            duplicateContainer.style.flexWrap = 'wrap';
+            duplicateContainer.style.marginTop = '20px';
+    
+            uniqueCrops.forEach(crop => {
+                if (cropCounts[crop] > 1) {
+                    const cropElement = document.createElement('div');
+                    cropElement.textContent = crop;
+                    cropElement.style.backgroundColor = cropColors[crop];
+                    cropElement.style.color = 'white';
+                    cropElement.style.padding = '10px';
+                    cropElement.style.margin = '5px';
+                    cropElement.style.borderRadius = '5px';
+                    duplicateContainer.appendChild(cropElement);
+                }
+            });
+    
+            document.querySelector('.result').appendChild(duplicateContainer);
+        }
+    </script>
+    <script>
+        
+        const predictionResults = {
+            "Random Forest": "{{ rf_prediction1 if rf_prediction1 else '' }}",
+            "SVM": "{{ svm_prediction1 if svm_prediction1 else '' }}",
+            "Logistic Regression": "{{ lr_prediction1 if lr_prediction1 else '' }}",
+            "KNN": "{{ knn_prediction1 if knn_prediction1 else '' }}"
+        };
+    
+        
+        const predictionValues = Object.values(predictionResults).filter(value => value);
+    
+        if (predictionValues.length === 0) {
+            // Hide the result section if no predictions
+            document.querySelector('.result1').style.display = 'none';
+            document.querySelector('.prde1').style.display = 'none';
+        } else {
+           
+            const uniquePredictions = [...new Set(predictionValues)];
+            const colors = ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#9966FF', '#E7E9ED', '#8B0000'];
+            const predictionColors = {};
+    
+            
+            uniquePredictions.forEach((prediction, index) => {
+                predictionColors[prediction] = colors[index % colors.length];
+            });
+    
+            
+            const predictionCounts = predictionValues.reduce((accumulator, prediction) => {
+                accumulator[prediction] = (accumulator[prediction] || 0) + 1;
+                return accumulator;
+            }, {});
+    
+            // Prepare data for the chart
+            const chartLabels = Object.keys(predictionCounts); // Prediction labels
+            const chartData = Object.values(predictionCounts); // Prediction counts
+            const chartColors = chartLabels.map(label => predictionColors[label]);
+    
+            // Create the pie chart
+            const chartContext = document.getElementById('pieChart1').getContext('2d');
+            new Chart(chartContext, {
+                type: 'pie',
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        data: chartData,
+                        backgroundColor: chartColors,
+                        hoverBackgroundColor: chartColors.map(color => color + "B3") // Add transparency on hover
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(tooltipItem) {
+                                    const label = tooltipItem.label;
+                                    const count = predictionCounts[label];
+                                    return `${label}: ${count} ${count > 1 ? 'models' : 'model'}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+    
+            // Display duplicate predictions
+            const duplicatePredictionContainer = document.createElement('div');
+            duplicatePredictionContainer.style.display = 'flex';
+            duplicatePredictionContainer.style.flexWrap = 'wrap';
+            duplicatePredictionContainer.style.marginTop = '20px';
+    
+            uniquePredictions.forEach(prediction => {
+                if (predictionCounts[prediction] > 1) {
+                    const predictionElement = document.createElement('div');
+                    predictionElement.textContent = prediction;
+                    predictionElement.style.backgroundColor = predictionColors[prediction];
+                    predictionElement.style.color = 'white';
+                    predictionElement.style.padding = '10px';
+                    predictionElement.style.margin = '5px';
+                    predictionElement.style.borderRadius = '5px';
+                    duplicatePredictionContainer.appendChild(predictionElement);
+                }
+            });
+    
+            // Append duplicates to the result section
+            document.querySelector('.result1').appendChild(duplicatePredictionContainer);
+        }
+    </script>
+    
+
+</body>
+</html>

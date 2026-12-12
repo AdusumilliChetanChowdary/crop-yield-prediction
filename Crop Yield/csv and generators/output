@@ -1,0 +1,48 @@
+//pickels output
+C:\Users\DELL\AppData\Local\Programs\Python\Python38\lib\site-packages\sklearn\linear_model\_logistic.py:460: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+Model croplr accuracy: 0.69
+Model croprf accuracy: 0.96
+Model cropdt accuracy: 0.91
+Models have been saved as pickle files.
+
+[Done] exited with code=0 in 9.057 seconds
+
+[Running] python -u "c:\Users\DELL\Desktop\crop\improvemodels.py"
+Improved SVM accuracy: 0.88
+Improved Logistic Regression accuracy: 0.77
+Improved models have been saved as 'cropsvm.pkl' and 'croplr.pkl'
+
+[Done] exited with code=0 in 70.237 seconds
+
+
+[Running] python -u "c:\Users\DELL\Desktop\crop\fertpickelgenerator.py"
+fertlr accuracy: 0.90
+fertsvm accuracy: 0.80
+fertrf accuracy: 1.00
+fertknn accuracy: 0.60
+All models and preprocessing objects have been saved.
+Recommended Fertilizer using SVM: 28-28
+
+[Done] exited with code=0 in 2.328 seconds
+
+[Running] python -u "c:\Users\DELL\Desktop\crop\fertimprovementmodels.py"
+Tuning KNN Model...
+Fitting 5 folds for each of 16 candidates, totalling 80 fits
+KNN Best Parameters: {'n_neighbors': 9, 'p': 1, 'weights': 'distance'}
+KNN Test Accuracy: 0.85
+
+Tuning SVM Model...
+Fitting 5 folds for each of 32 candidates, totalling 160 fits
+SVM Best Parameters: {'C': 10, 'gamma': 0.1, 'kernel': 'rbf'}
+SVM Test Accuracy: 0.95
+
+Updated models and preprocessing objects have been saved.
+
+Recommended Fertilizer using Updated KNN: 14-35-14

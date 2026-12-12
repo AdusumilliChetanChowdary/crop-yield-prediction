@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            transition: background-image 1s ease-in-out;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .register-box {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            color: #fff;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        #btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #btn:hover {
+            background-color: #45a049;
+        }
+
+        .register-link {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: #842029;
+            background-color: #f8d7da;
+            border: 1px solid #f5c2c7;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-top: 14px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="register-box">
+            <h2>Register</h2>
+            <form id="register-form" action="/register" method="POST">
+                <input type="text" id="fullname" name="fullname" placeholder="Full Name" required><br>
+                <input type="email" id="email" name="email" placeholder="Email" required><br>
+                <input type="password" id="password" name="password" placeholder="Password" required><br>
+                <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm Password" required><br>
+                <input type="submit" id="btn" value="Register">
+            </form>
+            {% if error_message %}
+            <div id="error-message" class="error" role="alert">{{ error_message }}</div>
+            {% endif %}
+            <div class="register-link">
+                <p>Already have an account? <a href="/">Login</a></p>
+            </div>
+        </div>
+    </div>
+    
+
+    <script>
+        // Array of image paths for background images
+        const images = [
+            '{{ url_for("static", filename="imgs/img1.jpg") }}',
+            '{{ url_for("static", filename="imgs/img2.jpg") }}',
+            '{{ url_for("static", filename="imgs/img3.jpg") }}',
+            '{{ url_for("static", filename="imgs/img4.jpg") }}',
+            '{{ url_for("static", filename="imgs/img5.jpg") }}',
+            '{{ url_for("static", filename="imgs/img6.jpg") }}',
+            '{{ url_for("static", filename="imgs/img7.jpg") }}',
+            '{{ url_for("static", filename="imgs/img8.jpg") }}',
+            '{{ url_for("static", filename="imgs/img9.jpg") }}',
+            '{{ url_for("static", filename="imgs/img10.jpg") }}'
+        ];
+
+        function getRandomImage() {
+            const randomIndex = Math.floor(Math.random() * images.length);
+            return images[randomIndex];
+        }
+
+        function changeBackgroundImage() {
+            const newImage = getRandomImage();
+            document.body.style.transition = "background-image 1s ease-in-out";
+            document.body.style.backgroundImage = `url(${newImage})`;
+        }
+
+        setInterval(changeBackgroundImage, 5000); // Change background every 5 seconds
+        changeBackgroundImage(); // Set the initial background image
+
+        document.getElementById('register-form').addEventListener('submit', function(event) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                let errorMessage = document.getElementById('error-message');
+                if (!errorMessage) {
+                    errorMessage = document.createElement('div');
+                    errorMessage.id = 'error-message';
+                    errorMessage.className = 'error';
+                    errorMessage.setAttribute('role', 'alert');
+                    document.querySelector('.register-box form').after(errorMessage);
+                }
+                errorMessage.textContent = 'The passwords do not match. Please try again.';
+            }
+        });
+    </script>
+</body>
+</html>

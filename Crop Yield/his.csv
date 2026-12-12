@@ -1,0 +1,12 @@
+Timestamp,Email,Temperature,Humidity,PH,Rainfall,Crop1,Crop2,Crop3,Crop4,Fertilizer1,Fertilizer2,Fertilizer3,Fertilizer4,Final Crop,Final Fertilizer
+2026-12-12 10:24:40,adusumillichetanchowdary@gmail.com,35.0,59.0,41.0,26.0,muskmelon,Chickpea,Moth Beans,Chickpea,DAP,17-17-17,17-17-17,28-28,Chickpea,17-17-17
+2026-12-12 10:24:40,adusumillichetanchowdary@gmail.com,3.0,25.0,45.0,66.0,Chickpea,Adzuki Beans,Chickpea,Adzuki Beans,Urea,Urea,20-20,20-20,Chickpea,Urea
+2026-12-12 10:24:40,adusumillichetanchowdary@gmail.com,36.0,17.0,98.0,54.0,millet,Adzuki Beans,Peas,Ground Nut,Urea,10/26/2026,20-20,Urea,millet,Urea
+2026-12-12 10:24:40,adusumillichetanchowdary@gmail.com,62.0,95.0,22.0,52.0,Adzuki Beans,Cotton,Moth Beans,Ground Nut,14-35-14,17-17-17,17-17-17,Urea,Adzuki Beans,17-17-17
+2026-12-12 10:24:40,adusumillichetanchowdary@gmail.com,0.0,0.0,0.0,0.0,Peas,Adzuki Beans,Peas,Adzuki Beans,28-28,10/26/2026,10/26/2026,10/26/2026,Peas,10/26/2026
+2026-12-12 10:24:40,adusumillichetanchowdary@gmail.com,23.0,74.0,22.0,96.0,maize,Adzuki Beans,maize,Ground Nut,10/26/2026,10/26/2026,17-17-17,10/26/2026,maize,10/26/2026
+2026-12-12 10:24:40,adusumillichetanchowdary@gmail.com,58.0,96.0,21.0,45.0,Adzuki Beans,Chickpea,Lentil,Ground Nut,14-35-14,10/26/2026,17-17-17,Urea,Adzuki Beans,14-35-14
+2026-12-12 10:24:40,adusumillichetanchowdary@gmail.com,98.0,36.0,78.0,56.0,Adzuki Beans,Adzuki Beans,Peas,Ground Nut,Urea,10/26/2026,Urea,17-17-17,Adzuki Beans,Urea
+2026-12-12 10:24:40,adusumillichetanchowdary@gmail.com,36.0,52.0,21.0,78.0,wheat,Ground Nut,Moth Beans,Coconut,Urea,17-17-17,17-17-17,DAP,wheat,17-17-17
+2026-12-12 11:03:49,25102b010003@mbu.asia,26.0,63.0,41.0,32.0,Moth Beans,Coconut,Lentil,Cotton,Urea,17-17-17,17-17-17,14-35-14,Moth Beans,17-17-17
+2026-12-12 11:03:49,25102b010003@mbu.asia,52.0,14.0,32.0,43.0,Adzuki Beans,Ground Nut,Peas,Adzuki Beans,Urea,Urea,Urea,Urea,Adzuki Beans,Urea

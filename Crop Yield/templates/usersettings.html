@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 20px;
+            font-size: 24px; /* Ensured all headers are the same size */
+        }
+        .header {
+            overflow: hidden;
+            background-color: #4CAF50;
+            padding: 15px 10px;  /* Reduced padding for smaller height */
+            font-size: 22px; /* Adjusted font size for header */
+            text-align: center;  /* Centers the links */
+        }
+    
+        .header a {
+            float: left;
+            color: white;
+            padding: 12px 16px; /* Reduced padding for smaller links */
+            text-decoration: none;
+            font-size: 22px;  /* Same font size for consistency */
+            transition: background-color 0.3s ease;
+        }
+    
+        .header a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+    
+        .header a:active {
+            background-color: #3e8e41;
+        }
+    
+        .header a.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+    
+        /* For the logout link on the right */
+        .header a:last-child {
+            float: right;
+        }
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px;
+        }
+        .container {
+            flex: 1;
+            max-width: 400px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .container label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+        .container input[type="password"],
+        .container input[type="email"],.container input[type="text"]  {
+            width: 94%;
+            padding: 10px;
+            margin: 10px 0 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .container input[type="submit"],
+        .container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .container input[type="submit"]:hover,
+        .container button:hover {
+            background-color: #45a049;
+        }
+        .container p {
+            color: red;
+            text-align: center;
+            font-size: 14px;
+        }
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        .email-display {
+            color: white;            
+            font-size: 18px;         
+            font-weight: bold;       
+            margin-right: 15px;      
+            background-color: #3e8e41; 
+            padding: 8px 12px;       
+            border-radius: 5px;      
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
+            transition: background-color 0.3s ease, color 0.3s ease; 
+        }
+        
+        .email-display:hover {
+            background-color: #2d7031;
+            color: #e0f7e9;            
+            cursor: pointer;           
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/home">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/history">History</a>
+        <a href="/usersettings">User Settings</a>
+        <a href="/logout" style="float: right;">Logout</a>
+        <span class="email-display" style="float: right;">{{ email }}</span>
+        
+    </div>
+    <h1>User Settings</h1>
+    <div class="content">
+        <!-- Password Update Form -->
+        <div class="container">
+            <form action="/pass_update" method="POST">
+                <label for="current-password">Current Password</label>
+                <input type="password" id="current-password" name="current_password" required>
+                
+                <label for="new-password">New Password</label>
+                <input type="text" id="new-password" name="new_password" required>
+                
+                <label for="confirm-password">Re-type New Password</label>
+                <input type="password" id="confirm-password" name="confirm_password" required>
+                
+                <input type="submit" value="Update Password">
+            </form>
+            {% if error1 %}
+               <center> <p>{{ error1 }}</p></center>
+            {% endif %}
+            {% if message1 %}
+            <p style="color: green;">{{ message1 }}</p>
+        {% endif %}
+        </div>
+
+        <!-- Email Update and Delete Account -->
+        <div class="container">
+            <form action="/user_settings" method="POST">
+                <label for="emailid">New Email:</label>
+                <input type="email" id="emailid" name="emailid" required>
+                <button type="submit">Update Email</button>
+            </form>
+            <hr>
+            <p> Deleting your account is permanent and cannot be undone. </p>
+            <button onclick="confirmDeleteAccount()">Delete Account</button>
+            {% if message %}
+            <p style="color: green;">{{ message }}</p>
+        {% endif %}
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+        </div>
+        
+
+        <!-- Clear History -->
+        <div class="container">
+            <h3>Clear History</h3>
+            <p>Clearing your history will remove all saved data.</p>
+            <button onclick="confirmClearHistory()">Clear History</button>
+        </div>
+    </div>
+    <div>
+        {% if message %}
+            <p style="color: green;">{{ message }}</p>
+        {% endif %}
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+    </div>
+    
+    <script>
+        function confirmDeleteAccount() {
+            if (confirm("Are you sure you want to delete your account? This action cannot be undone.")) {
+                window.location.href = "/delete_account";
+            }
+        }
+
+        function confirmClearHistory() {
+            if (confirm("Are you sure you want to clear your history? This action cannot be undone.")) {
+                window.location.href = "/clear_history";
+            }
+        }
+    </script>
+    <script>
+        // Toggle password visibility
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.type = field.type === "password" ? "text" : "password";
+        }
+
+        // Client-side password validation
+        document.getElementById("password-update-form").addEventListener("submit", function (event) {
+            const newPassword = document.getElementById("new-password").value;
+            const confirmPassword = document.getElementById("confirm-password").value;
+            const errorMessage = document.getElementById("error-message");
+
+            if (newPassword !== confirmPassword) {
+                event.preventDefault(); // Prevent form submission
+                errorMessage.textContent = "Passwords do not match!";
+            } else {
+                errorMessage.textContent = ""; // Clear error
+            }
+        });
+    </script>
+</body>
+</html>

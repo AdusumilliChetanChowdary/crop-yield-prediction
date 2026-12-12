@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            transition: background-image 1s ease-in-out;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .login-box {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            color: #fff;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        input[type="email"],input[type="password"] {
+            width: 94%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .register-link {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .feedback {
+            margin: 16px 0 0;
+            padding: 12px 14px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .feedback-error {
+            color: #842029;
+            background-color: #f8d7da;
+            border-color: #f5c2c7;
+        }
+
+        .feedback-success {
+            color: #0f5132;
+            background-color: #d1e7dd;
+            border-color: #badbcc;
+        }
+    </style>
+</head>
+<body>
+    <script type="text/javascript">
+        history.pushState(null, null, location.href);
+        window.onpopstate = function() {
+            history.pushState(null, null, location.href);
+        };
+    </script>
+    
+    <div class="container">
+        <div class="login-box">
+            <h2>Login</h2>
+            <form action="/" method="POST">
+                <input type="email" name="email" placeholder="Email" required><br>
+                <input type="password" name="password" placeholder="Password" required><br>
+                <button type="submit">Submit</button>
+                
+            </form>
+            {% if errormsg %}
+            <div class="feedback feedback-error" role="alert">{{ errormsg }}</div>
+            {% elif successmsg %}
+            <div class="feedback feedback-success" role="status">{{ successmsg }}</div>
+            {% endif %}
+            <div class="register-link">
+                <p>Don't you have an account? <a href="/register">Create one</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const images = [
+            '{{ url_for("static", filename="imgs/img1.jpg") }}',
+            '{{ url_for("static", filename="imgs/img2.jpg") }}',
+            '{{ url_for("static", filename="imgs/img3.jpg") }}',
+            '{{ url_for("static", filename="imgs/img4.jpg") }}',
+            '{{ url_for("static", filename="imgs/img5.jpg") }}',
+            '{{ url_for("static", filename="imgs/img6.jpg") }}',
+            '{{ url_for("static", filename="imgs/img7.jpg") }}',
+            '{{ url_for("static", filename="imgs/img8.jpg") }}',
+            '{{ url_for("static", filename="imgs/img9.jpg") }}',
+            '{{ url_for("static", filename="imgs/img10.jpg") }}'
+        ];
+    
+        function getRandomImage() {
+            const randomIndex = Math.floor(Math.random() * images.length);
+            return images[randomIndex];
+        }
+    
+        function changeBackgroundImage() {
+            const newImage = getRandomImage();
+            document.body.style.transition = "background-image 1s ease-in-out";
+            document.body.style.backgroundImage = `url(${newImage})`;
+        }
+    
+        setInterval(changeBackgroundImage, 5000); 
+        changeBackgroundImage(); 
+    </script>
+    <script type="text/javascript">
+        window.history.forward();
+    
+        function noBack() { 
+            window.history.forward();
+        }
+    
+        window.onload = noBack; 
+    
+        window.onpageshow = function(evt) { 
+            if (evt.persisted) noBack(); 
+        };
+    
+        window.onunload = function() {
+            window.onbeforeunload = function () { 
+                return "Are you sure you want to leave this page?"; 
+            };
+        };
+    </script>
+    
+</body>
+</html>
