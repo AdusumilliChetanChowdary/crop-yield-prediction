@@ -2,7 +2,9 @@
 # A Machine Learning Framework for Precision Crop Yield Prediction and Optimization
 
 ## Project Overview!
+
 [Uploading Crop Yield.png…]()
+
 This project is a machine learning-based agricultural decision-support system designed to assist farmers and agricultural professionals in crop selection and fertilizer recommendations based on soil properties and environmental conditions.
 
 ## Live Application
