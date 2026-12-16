@@ -1,9 +1,8 @@
-<img width="1270" height="600" alt="Crop Yield" src="https://github.com/user-attachments/assets/d6f41ffc-7636-4408-bddc-d10e6648172d" />
 # A Machine Learning Framework for Precision Crop Yield Prediction and Optimization
 
 ## Project Overview!
 
-[Uploading Crop Yield.png…]()
+<img width="1270" height="600" alt="Crop Yield" src="https://github.com/user-attachments/assets/d6f41ffc-7636-4408-bddc-d10e6648172d" />
 
 This project is a machine learning-based agricultural decision-support system designed to assist farmers and agricultural professionals in crop selection and fertilizer recommendations based on soil properties and environmental conditions.
 
